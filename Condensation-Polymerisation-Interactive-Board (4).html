@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aasia Khawar"><meta name="copyright" content="© 2026 Aasia Khawar. All rights reserved."><title>Condensation Polymerisation – Interactive Board</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.55}
+header{background:linear-gradient(130deg,#0f766e,#2563eb,#7c3aed);color:#fff;text-align:center;padding:26px 14px}header h1{margin:4px 0;font-size:2em}
+nav{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 2px 8px #0003;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
+nav a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:18px;font-size:.84em;font-weight:600}
+main{max-width:1000px;margin:auto;padding:14px}section{background:#fff;border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:0 4px 14px #0001;border-top:6px solid #2563eb}
+h2{margin-top:0}.box{border-radius:12px;padding:10px 14px;margin:10px 0}.def{background:#eff6ff;border-left:6px solid #2563eb}.ok{background:#dcfce7;border-left:6px solid #16a34a}.key{background:#fef3c7;border-left:6px solid #f59e0b}.warn{background:#fee2e2;border-left:6px solid #dc2626}
+canvas{background:#0f172a;border-radius:12px;max-width:100%;width:100%;display:block}
+button{background:#2563eb;color:#fff;border:0;padding:8px 16px;border-radius:20px;font-weight:600;cursor:pointer;margin:3px;transition:transform .15s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button.alt{background:#fff;color:#1e293b;border:2px solid #93c5fd}button.alt.on{background:#2563eb;color:#fff}button:disabled{opacity:.5;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}.ctrl label{font-weight:600;font-size:.9em}input[type=range]{vertical-align:middle;width:150px}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #cbd5e1;padding:7px;text-align:left}th{background:#dbeafe}
+.chip{display:inline-block;padding:2px 10px;border-radius:12px;color:#fff;font-weight:700;font-size:.85em;margin:2px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.row>*{flex:1 1 300px}
+.species{font-size:1.5em;font-family:Georgia,serif;text-align:center;padding:14px;border-radius:12px;background:#f8fafc;border:2px solid #cbd5e1;margin:8px 0;min-height:70px}
+.big{font-size:1.3em;font-weight:800}.res{padding:10px 14px;border-radius:12px;margin-top:8px;animation:pop .5s}@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.steps{display:flex;flex-wrap:wrap;gap:10px}.steps .st{flex:1 1 170px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 3px 10px #0002;border-top:6px solid #2563eb;opacity:0;transform:translateY(18px);animation:in .7s forwards}
+.steps .st:nth-child(2){animation-delay:.15s;border-color:#16a34a}.steps .st:nth-child(3){animation-delay:.3s;border-color:#f59e0b}.steps .st:nth-child(4){animation-delay:.45s;border-color:#dc2626}.steps .st:nth-child(5){animation-delay:.6s;border-color:#7c3aed}@keyframes in{to{opacity:1;transform:none}}
+.steps .n{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#2563eb;color:#fff;font-weight:700;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.flip{perspective:900px;height:170px;cursor:pointer}.fi{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}.flip.f .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;border-radius:14px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}.fa{background:#dbeafe;border:3px solid #2563eb;font-size:1.15em;font-weight:700;text-align:center}.fb{background:#dcfce7;border:3px solid #16a34a;transform:rotateY(180deg);font-size:.93em}
+.q{border:2px solid #bfdbfe;border-radius:12px;padding:12px 16px;margin:12px 0;background:#f8fbff}.q button.alt.good{background:#16a34a;color:#fff;border-color:#16a34a}.q button.alt.bad{background:#dc2626;color:#fff;border-color:#dc2626;animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pbar{height:16px;border-radius:9px;background:#e2e8f0;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f97316,#22c55e);transition:width .5s}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.fade{opacity:0;transform:translateY(18px);transition:all .8s}.fade.in{opacity:1;transform:none}
+@media print{nav,button{display:none}}@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+.mk{list-style:none;padding:0;margin:10px 0}.mk li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;margin:6px 0;border-radius:10px;background:#fff;border:2px solid #e2e8f0;transition:all .4s}
+.mk li input{margin-top:5px;width:18px;height:18px}.mk li .ic{width:26px;text-align:center;font-weight:900}.mk li.pend{opacity:.35}.mk li.pend .ex{display:none}.mk li.shown{background:#eff6ff;border-color:#2563eb;animation:slide .5s}
+.mk li.hit{background:#dcfce7;border-color:#16a34a}.mk li.miss{background:#fee2e2;border-color:#dc2626}.mk li.hit .ic,.mk li.miss .ic{animation:bounce .6s}.mk .tk{font-size:.8em;opacity:.65}
+@keyframes slide{from{transform:translateX(-14px);opacity:.3}to{transform:none;opacity:1}}@keyframes bounce{0%{transform:scale(.2)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+.score{font-size:1.1em;font-weight:700;margin:8px 0}.pen{display:inline-block;animation:pw .6s infinite alternate}@keyframes pw{to{transform:rotate(-20deg) translateX(6px)}}
+.work{border:3px dashed #f59e0b;border-radius:12px;padding:10px;text-align:center;background:#fffbeb;color:#92400e;cursor:pointer;margin:8px 0;outline:none}.work.over{background:#fef3c7}.work img{max-width:100%;display:block;margin:6px auto;border:1px solid #cbd5e1;border-radius:8px}.work button{background:#dc2626}
+textarea.ans{width:100%;font:15px Segoe UI,Arial;border:1px solid #fcd34d;border-radius:8px;padding:6px;background:repeating-linear-gradient(#fff,#fff 27px,#bfdbfe 28px);line-height:28px}
+.qbox{border:2px solid #fda4af;border-radius:14px;padding:12px 16px;margin:14px 0;background:#fff7f8}.qtxt{background:#fff1f2;border-left:6px solid #be123c;border-radius:8px;padding:10px 14px;margin:8px 0}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 12px;margin:5px 0;border-radius:10px;background:#f8fafc;border:2px solid #e2e8f0;cursor:pointer;transition:all .3s}.ck.on{background:#dcfce7;border-color:#16a34a}.ck input{width:20px;height:20px}
+svg.aa{background:#fff;border:2px solid #e2e8f0;border-radius:12px;width:100%;max-width:240px}
+</style></head><body><header><div style="opacity:.9">For A Level Chemistry Students · Designed by Teacher Aasia Khawar</div><h1>🔗 Condensation Polymerisation</h1><div>Watch monomers join, count the small molecules that leave, and sort addition from condensation</div></header>
+<nav><a href="#how" style="background:#0f766e">📖 Big idea</a><a href="#s1" style="background:#2563eb">1 Build a polymer</a><a href="#s2" style="background:#7c3aed">2 Addition vs condensation</a><a href="#s2b" style="background:#0891b2">3 Polyamides</a><a href="#s3" style="background:#16a34a">4 Sort the monomers</a><a href="#s4" style="background:#dc2626">5 Practice</a><a href="#s5" style="background:#475569">6 Key terms</a></nav>
+<main>
+<section id="how" class="fade in" style="border-color:#0f766e"><h2 style="color:#0f766e">📖 The big idea</h2>
+<p>Polymers are long molecules made of thousands of small repeating units. In <b>condensation polymerisation</b> the monomers join by reacting their <b>functional groups</b>, and each time a link forms a <b>small molecule</b> such as water (H₂O) or hydrogen chloride (HCl) is released.</p>
+<div class="steps"><div class="st"><span class="n">1</span><b>Two reactive groups</b><br>Each monomer needs at least two functional groups that can react with each other.</div><div class="st"><span class="n">2</span><b>React</b><br>A group on one monomer reacts with a group on another, like an addition followed by an elimination.</div><div class="st"><span class="n">3</span><b>Lose a small molecule</b><br>H₂O (or HCl) leaves each time a new link forms.</div><div class="st"><span class="n">4</span><b>Repeat</b><br>The chain grows from both ends: n monomers make n − 1 links.</div></div>
+<div class="box key"><b>Two ways it happens:</b> (1) <b>One monomer type</b> carrying two different groups, such as an amino acid (–NH₂ and –COOH). (2) <b>Two monomer types</b> that alternate, one with two –NH₂ groups and one with two –COOH groups, as in nylon-6,6.</div></section>
+
+<section id="s1" class="fade in" style="border-color:#2563eb"><h2 style="color:#2563eb">1 · Build a polymer, one monomer at a time</h2>
+<div class="box def">Choose a polymer, then press <b>Add monomer</b>. Watch the link form and the small molecule leave. Try <b>Auto-build</b>.</div>
+<div class="ctrl"><button class="alt on" id="m0" onclick="setMode(0)">🧬 Polypeptide (amino acids)</button><button class="alt" id="m1" onclick="setMode(1)">🧵 Nylon-6,6</button><button class="alt" id="m2" onclick="setMode(2)">🧴 Polyester (PET)</button><button class="alt" id="m3" onclick="setMode(3)">⚗️ Nylon-6,6 from acyl chloride</button><button class="alt" id="m4" onclick="setMode(4)">🛡️ Kevlar®</button><button class="alt" id="m5" onclick="setMode(5)">🧶 Nylon-6 (6-aminohexanoic acid)</button></div>
+<div class="ctrl"><button id="bAdd">➕ Add monomer</button><button class="alt" id="bAuto">▶ Auto-build</button><button class="alt" id="bReset">↺ Reset</button></div>
+<canvas id="bld" width="900" height="360"></canvas><div id="binfo"></div>
+<h3>🔍 Zoom in on one link: which atoms leave?</h3><div class="box def">Watch the <span style="color:#ef4444;font-weight:700">red atoms</span> (the –OH or –Cl) and the <span style="color:#3b82f6;font-weight:700">blue H</span> leave. They join to make the small molecule, and the carbon and the N (or O) bond together.</div><div class="ctrl"><button id="zPlay">▶ Replay</button><label><input type="checkbox" id="zSlow"> Slow motion</label></div><canvas id="zoom" width="900" height="320"></canvas><div id="eq" class="box ok"></div>
+<h3>📐 Displayed formulas: how the monomers join into a chain</h3>
+<div class="box def">A <b>displayed formula</b> shows every atom and every bond. Watch the <span style="color:#fca5a5;font-weight:700">atoms that leave</span> (circled), the water that forms, and the <span style="color:#4ade80;font-weight:700">new amide or ester bond</span> that joins the monomers.</div>
+<div class="ctrl"><button class="alt on" id="d0" onclick="dMode(0)">🧬 Tripeptide from 3 glycine</button><button class="alt" id="d1" onclick="dMode(1)">🧵 Nylon-6,6</button><button class="alt" id="d2" onclick="dMode(2)">🧴 Polyester from diol + diacid</button><button id="dPlay">▶ Replay</button><label><input type="checkbox" id="dSlow"> Slow motion</label></div>
+<canvas id="disp" width="900" height="430"></canvas><div id="dinfo" class="box ok"></div>
+</section>
+
+<section id="s2" class="fade in" style="border-color:#7c3aed"><h2 style="color:#7c3aed">2 · Addition polymerisation: the comparison</h2>
+<div class="box def">In addition polymerisation the C=C bonds in alkene monomers open and join. <b>Nothing is lost.</b> Press play to watch propene turn into poly(propene).</div>
+<div class="ctrl"><button id="aPlay">▶ Play</button><button class="alt" id="aReset">↺ Reset</button></div><canvas id="add" width="900" height="260"></canvas><div id="ainfo" class="box key"></div>
+<table><tr><th></th><th>Addition</th><th>Condensation</th></tr><tr><td>Monomer</td><td>contains a C=C double bond</td><td>two functional groups that can react</td></tr><tr><td>Small molecule lost?</td><td>No</td><td>Yes (H₂O or HCl)</td></tr><tr><td>Product has same empirical formula as monomer?</td><td>Yes</td><td>No (atoms lost)</td></tr><tr><td>Examples</td><td>poly(ethene), poly(propene)</td><td>proteins, nylon, polyesters</td></tr></table></section>
+
+<section id="s2b" class="fade in" style="border-color:#0891b2"><h2 style="color:#0891b2">3 · Synthetic polyamides: nylon and Kevlar®</h2>
+<div class="box def"><b>Same link, natural or synthetic.</b> The peptide link in proteins is an <b>amide link</b>. So polypeptides and proteins are natural <b>polyamides</b>, and nylons are synthetic polyamides. Every nylon is made from an amine group (–NH₂) reacting with a carboxylic acid group (–COOH) or an acyl chloride group (–COCl).</div>
+<h3>A · What do the numbers in a nylon name mean?</h3>
+<div class="ctrl"><label>Carbons in the diamine <input type="range" id="nA" min="2" max="10" value="6"> <b id="nAv">6</b></label><label>Carbons in the diacid (including both –COOH carbons) <input type="range" id="nB" min="2" max="12" value="6"> <b id="nBv">6</b></label></div>
+<div id="nname" class="box ok"></div>
+<div class="box key"><b>Acyl chloride route:</b> hexanedioyl dichloride, ClOC(CH₂)₄COCl, is more reactive than hexanedioic acid but more expensive. Replace –COOH with –COCl in the builder (mode "acyl chloride") and HCl leaves instead of H₂O.</div>
+<h3>B · Nylon-6 is different: ring-opening polymerisation</h3>
+<div class="ctrl"><button id="rPlay">▶ Play</button><button class="alt" id="rReset">↺ Reset</button></div>
+<canvas id="ring" width="900" height="290"></canvas><div id="rinfo" class="box key"></div>
+<h3>C · Why nylon is strong: cold drawing and hydrogen bonds</h3>
+<div class="ctrl"><label>Cold drawing (stretching) <input type="range" id="hbS" min="0" max="100" value="0" style="width:260px"> <b id="hbV">0%</b></label></div>
+<canvas id="hb" width="900" height="300"></canvas><div id="hbt" class="box key"></div>
+<h3>D · Kevlar® compared with nylon-6,6</h3>
+<div class="box def">Kevlar is a polyamide containing <b>benzene rings</b>. Build it with the <b>🛡️ Kevlar®</b> button in section 1. Its long, straight chains pack side by side in a regular pattern, giving extensive hydrogen bonding between chains.</div>
+<table><tr><th></th><th>Nylon-6,6</th><th>Kevlar®</th></tr><tr><td>Monomers</td><td>hexane-1,6-diamine + hexanedioic acid</td><td>benzene-1,4-diamine + benzene-1,4-dicarboxylic acid (or its acyl chloride)</td></tr><tr><td>Chain</td><td>flexible (CH₂) chains</td><td>stiff, straight chains with benzene rings</td></tr><tr><td>Between chains</td><td>hydrogen bonds</td><td>extensive hydrogen bonds</td></tr><tr><td>Properties and uses</td><td>strong and elastic: clothing, climbing ropes</td><td>very strong yet flexible; resists fire and abrasion</td></tr></table></section>
+<section id="s3" class="fade in" style="border-color:#16a34a"><h2 style="color:#16a34a">4 · Sort the monomers</h2>
+<div class="box def">Decide whether each monomer forms an <b>addition</b> or a <b>condensation</b> polymer. Then read the reason.</div><div id="sort"></div><div class="big" id="sscore"></div><div class="pbar"><i id="sbar"></i></div></section>
+
+<section id="s4" class="fade in" style="border-color:#dc2626"><h2 style="color:#dc2626">5 · Practice questions (original)</h2><p>Type your answer or upload a photo of your work, press <b>Check my answer</b>, and tick the mark points you earned.</p><div id="qs"></div></section>
+
+<section id="s5" class="fade in" style="border-color:#475569"><h2 style="color:#475569">6 · Key terms (click to flip)</h2><div class="cards" id="cards"></div></section>
+</main>
+<footer style="max-width:1000px;margin:20px auto;padding:14px 18px;text-align:center;font-size:.85em;color:#475569;border-top:2px solid #cbd5e1">© 2026 Aasia Khawar. All rights reserved. Original explanations, questions, animations and design. No part may be copied, redistributed, sold or republished without written permission.</footer>
+<script>
+
+const $=id=>document.getElementById(id);
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.05});document.querySelectorAll('.fade').forEach(s=>io.observe(s));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+function confetti(){if(RM)return;for(let k=0;k<26;k++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','⭐','✨','🎊'][k%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+const AA={
+ lys:{n:'Lysine',tag:'A',M:146,col:'#3b82f6',g:[['a',2.18],['b',8.95],['b',10.53]]},
+ gly:{n:'Glycine',tag:'B',M:75,col:'#22c55e',g:[['a',2.34],['b',9.60]]},
+ glu:{n:'Glutamic acid',tag:'C',M:147,col:'#ef4444',g:[['a',2.19],['a',4.25],['b',9.67]]}};
+function net(k,pH){return AA[k].g.reduce((s,g)=>s+(g[0]=='b'?1/(1+Math.pow(10,pH-g[1])):-1/(1+Math.pow(10,g[1]-pH))),0)}
+function pI(k){let lo=0,hi=14;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(net(k,m)>0)lo=m;else hi=m}return(lo+hi)/2}
+const fmt=q=>(q>0.005?'+':q<-0.005?'−':'')+Math.abs(q).toFixed(2);
+const sgn=q=>Math.abs(q)<0.15?0:q>0?1:-1;
+function dirText(q,rev){const s=sgn(q);if(!s)return 'stays near the origin';const toCathode=s>0;return 'moves towards the '+(toCathode?'negative electrode (cathode)':'positive electrode (anode)')}
+function rr(g,x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
+function glow(g,x,y,r,col,al){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'#0000');g.globalAlpha=al;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+function lab(g,t,x,y,c,s,al){g.globalAlpha=al==null?1:al;g.fillStyle=c||'#e2e8f0';g.font='bold '+(s||13)+'px Segoe UI,Arial';g.textAlign='center';g.fillText(t,x,y);g.textAlign='left';g.globalAlpha=1}
+const DPR=Math.min(devicePixelRatio||1,2),ANIMS=[];
+function reg(id,draw){const c=$(id),w=c.width,h=c.height;c.width=w*DPR;c.height=h*DPR;const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);const a={g,w,h,draw,vis:true,t:0};new IntersectionObserver(e=>a.vis=e[0].isIntersecting).observe(c);ANIMS.push(a)}
+(function f(){ANIMS.forEach(a=>{if(!a.vis)return;a.t++;a.g.clearRect(0,0,a.w,a.h);a.draw(a.g,a.t,a.w,a.h)});requestAnimationFrame(f)})();
+
+/* generic scheme card */
+function qcard(el,title,steps,k){const d=document.createElement('div');d.className='qbox';let wimg='';
+ d.innerHTML='<b>'+title+'</b><textarea class="ans" rows="4" placeholder="Write your answer here, or upload a photo of your work below"></textarea><div class="work" tabindex="0"><span>📤 <b>Student work:</b> click to upload a photo, drag a file here, or paste (Ctrl+V)</span></div><input type="file" accept="image/*" style="display:none"><button class="chk">✔ Check my answer</button><button class="nx">Show next point</button><button class="rs alt">Try again</button><div class="score"></div><div class="pbar"><i></i></div><ul class="mk">'+steps.map((s,n)=>'<li class="pend"><input type="checkbox" disabled><span class="ic" data-n="'+(n+1)+'">'+(n+1)+'</span><div><b>Mark point '+(n+1)+'</b><div class="ex">'+s+'<div class="tk">☝ Tick the box if your answer had this.</div></div></div></li>').join('')+'</ul>';
+ const t=d.querySelector('textarea'),z=d.querySelector('.work'),fi=d.querySelector('input[type=file]'),[c,b,r]=d.querySelectorAll('button:not(.rm)'),sc=d.querySelector('.score'),pb=d.querySelector('.pbar i'),lis=[...d.querySelectorAll('.mk li')],N=steps.length;let tm=[],done=false;
+ const ph=z.innerHTML;const showW=()=>{z.innerHTML=wimg?'<img src="'+wimg+'" alt="student work"><small>Student work added · click image to replace</small><br><button class="rm">✖ Remove</button>':ph;const rm=z.querySelector('.rm');if(rm)rm.onclick=ev=>{ev.stopPropagation();wimg='';showW()}};
+ const loadW=f=>{if(!f||!f.type.startsWith('image'))return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);wimg=cv.toDataURL('image/jpeg',.8);showW()};im.src=rd.result};rd.readAsDataURL(f)};
+ z.onclick=ev=>{if(ev.target.tagName!='BUTTON')fi.click()};fi.onchange=ev=>{loadW(ev.target.files[0]);ev.target.value=''};z.addEventListener('paste',ev=>{const it=[...(ev.clipboardData||{}).items||[]].find(x=>x.type.startsWith('image'));if(it){ev.preventDefault();loadW(it.getAsFile())}});z.addEventListener('dragover',ev=>{ev.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));z.addEventListener('drop',ev=>{ev.preventDefault();z.classList.remove('over');loadW(ev.dataTransfer.files[0])});
+ const upd=()=>{const sh=lis.filter(x=>!x.classList.contains('pend')),got=sh.filter(x=>x.querySelector('input').checked).length;sh.forEach(x=>{const on=x.querySelector('input').checked;x.classList.toggle('hit',on);x.classList.toggle('miss',!on&&x.dataset.rev=='1');x.querySelector('.ic').textContent=on?'✓':(x.dataset.rev=='1'?'✗':x.querySelector('.ic').dataset.n)});pb.style.width=(100*got/N)+'%';if(sh.length==N){sc.innerHTML='Mark points earned: <b>'+got+' / '+N+'</b> '+(got==N?'🎉 Full marks!':got==0?'— study the points above and try again':'— nearly there');if(got==N&&!done){done=true;confetti()}if(got<N)done=false}};
+ lis.forEach(x=>x.querySelector('input').onchange=upd);const rev=x=>{x.classList.remove('pend');x.classList.add('shown');x.dataset.rev='1';x.querySelector('input').disabled=false};
+ c.onclick=()=>{if(!t.value.trim()&&!wimg){sc.innerHTML='✍ Have a go first – write or upload your answer, then check!';t.focus();return}tm.forEach(clearTimeout);tm=[];sc.innerHTML='<span class="pen">🖊️</span> marking…';lis.filter(x=>x.classList.contains('pend')).forEach((x,n)=>tm.push(setTimeout(()=>{rev(x);upd();if(lis.every(y=>!y.classList.contains('pend')))sc.innerHTML='Now tick each mark point you earned ✔'},900*(n+1))))};
+ b.onclick=()=>{const x=lis.find(y=>y.classList.contains('pend'));if(x){rev(x);upd()}};
+ r.onclick=()=>{tm.forEach(clearTimeout);tm=[];done=false;t.value='';wimg='';showW();lis.forEach((x,n)=>{x.className='pend';x.dataset.rev='';const i=x.querySelector('input');i.checked=false;i.disabled=true;x.querySelector('.ic').textContent=n+1});sc.innerHTML='';pb.style.width='0'};
+ el.append(d)}
+
+/* ---- builder ---- */
+const MODES=[
+ {name:'Polypeptide',small:'H₂O',link:'peptide (amide) link  –CO–NH–',seq:i=>0,mon:[{l:'H₂N',m:'CH(R)',r:'COOH',lc:'#3b82f6',rc:'#ef4444'}],ru:'–NH–CH(R)–CO–',note:'One monomer type, with two different groups on the same molecule.'},
+ {name:'Nylon-6,6',small:'H₂O',link:'amide link  –CO–NH–',seq:i=>i%2,mon:[{l:'H₂N',m:'(CH₂)₆',r:'NH₂',lc:'#3b82f6',rc:'#3b82f6',nm:'hexane-1,6-diamine'},{l:'HOOC',m:'(CH₂)₄',r:'COOH',lc:'#ef4444',rc:'#ef4444',nm:'hexanedioic acid'}],ru:'–NH(CH₂)₆NH–CO(CH₂)₄CO–',note:'Two monomer types that alternate: the diamine and the dicarboxylic acid.'},
+ {name:'Polyester (PET)',small:'H₂O',link:'ester link  –CO–O–',seq:i=>i%2,mon:[{l:'HO',m:'CH₂CH₂',r:'OH',lc:'#f59e0b',rc:'#f59e0b',nm:'ethane-1,2-diol'},{l:'HOOC',m:'C₆H₄',r:'COOH',lc:'#ef4444',rc:'#ef4444',nm:'benzene-1,4-dicarboxylic acid'}],ru:'–O(CH₂)₂O–CO–C₆H₄–CO–',note:'Diol and dicarboxylic acid alternate to make an ester link each time.'},
+ {name:'Nylon-6,6 (acyl chloride route)',small:'HCl',link:'amide link  –CO–NH–',seq:i=>i%2,mon:[{l:'H₂N',m:'(CH₂)₆',r:'NH₂',lc:'#3b82f6',rc:'#3b82f6',nm:'hexane-1,6-diamine'},{l:'ClOC',m:'(CH₂)₄',r:'COCl',lc:'#a855f7',rc:'#a855f7',nm:'hexanedioyl dichloride'}],ru:'–NH(CH₂)₆NH–CO(CH₂)₄CO–',note:'Using the acyl chloride, HCl is lost instead of water. The polymer is the same.'}];
+let mode=0,placed=[],autoOn=false,smalls=[];
+function setMode(i){mode=i;[0,1,2,3,4,5].forEach(k=>$('m'+k).classList.toggle('on',k==i));placed=[];smalls=[];autoOn=false;info()}
+function addMon(){if(placed.length>=7)return;const i=placed.length;placed.push({t:0,k:MODES[mode].seq(i)});if(i>0)smalls.push({t:0,i})}
+$('bAdd').onclick=addMon;$('bAuto').onclick=()=>{autoOn=!autoOn;$('bAuto').textContent=autoOn?'⏸ Stop':'▶ Auto-build'};$('bReset').onclick=()=>setMode(mode);
+function info(){const M=MODES[mode],n=placed.length;$('binfo').innerHTML='<div class="box ok"><b>'+M.name+'</b>: '+M.note+'<br>Link formed: <b>'+M.link+'</b> · small molecule lost: <b>'+M.small+'</b>.<br>Monomers added: <b>'+n+'</b> → links: <b>'+Math.max(0,n-1)+'</b> → '+M.small+' molecules released: <b>'+Math.max(0,n-1)+'</b>.</div><div class="box key">Repeat unit: <b>'+M.ru+'</b>'+(M.mon.length>1?' (made from one of each monomer).':'.')+'</div>'}
+setMode(0);
+reg('bld',(g,t,W,H)=>{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f172a');bg.addColorStop(1,'#1e293b');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ if(autoOn&&t%60==0)addMon();const M=MODES[mode],bw=108,gap=18,x0=20;
+ placed.forEach(p=>{p.t=Math.min(1,p.t+.028)});if(t%10==0)info();
+ const y=150,lg=mode==3?['Cl','#a855f7']:['OH','#ef4444'];
+ // legend
+ g.fillStyle='#ef4444';g.beginPath();g.arc(30,22,6,0,7);g.fill();lab(g,mode==3?'Cl leaves':'–OH leaves',92,26,'#fca5a5',12);g.fillStyle='#3b82f6';g.beginPath();g.arc(190,22,6,0,7);g.fill();lab(g,'H leaves',232,26,'#93c5fd',12);g.fillStyle='#22c55e';g.beginPath();g.arc(310,22,6,0,7);g.fill();lab(g,'new link',350,26,'#86efac',12);
+ placed.forEach((p,i)=>{const mo=M.mon[p.k%M.mon.length],x=x0+i*(bw+gap),e=ease(p.t),yy=y-(1-e)*130,al=Math.min(1,p.t*3);g.globalAlpha=al;
+  rr(g,x,yy,bw,70,12);g.fillStyle='#f8fafc';g.fill();g.strokeStyle='#94a3b8';g.lineWidth=2;g.stroke();
+  g.fillStyle=mo.lc;rr(g,x+4,yy+4,34,62,8);g.fill();g.fillStyle=mo.rc;rr(g,x+bw-38,yy+4,34,62,8);g.fill();
+  lab(g,mo.l,x+21,yy+40,'#fff',12);lab(g,mo.r,x+bw-21,yy+40,'#fff',12);lab(g,mo.m,x+bw/2,yy+40,'#1e293b',12);
+  if(mo.nm){lab(g,mo.nm,x+bw/2,yy+90,'#94a3b8',10,al)}else lab(g,'amino acid',x+bw/2,yy+90,'#94a3b8',10,al);
+  if(i>0&&p.t>.88){const jx=x-gap/2,k=ease((p.t-.88)*8);g.fillStyle='#22c55e';g.globalAlpha=k;rr(g,jx-10,y+20,20,30,6);g.fill();g.globalAlpha=1;lab(g,mode==2?'ester':'amide',jx,y+112,'#4ade80',11,k)}
+  g.globalAlpha=1});
+ smalls.forEach(s=>{s.t=Math.min(1,s.t+.01);const p=placed[s.i];if(!p||p.t<.88)return;const jx=x0+s.i*(bw+gap)-gap/2,u=s.t;
+  if(u<.3){const k=ease(u/.3);const ox=jx-24+24*k,hx=jx+24-24*k,yy=y+5-k*20;g.fillStyle=lg[1];g.beginPath();g.arc(ox,yy,11,0,7);g.fill();lab(g,lg[0],ox,yy+4,'#fff',10);g.fillStyle='#3b82f6';g.beginPath();g.arc(hx,yy,8,0,7);g.fill();lab(g,'H',hx,yy+4,'#fff',10)}
+  else{const k=(u-.3)/.7,yy=y-15-k*100;g.globalAlpha=1-k*.8;glow(g,jx,yy,28,'#38bdf8',.8);g.fillStyle='#38bdf8';g.beginPath();g.arc(jx,yy,13,0,7);g.fill();lab(g,M.small,jx,yy+4,'#0f172a',11);g.globalAlpha=1}});
+ lab(g,placed.length?placed.length+' monomer'+(placed.length>1?'s':'')+' → '+Math.max(0,placed.length-1)+' link'+(placed.length>2?'s':'')+' → '+Math.max(0,placed.length-1)+' '+M.small+' released':'Press ➕ Add monomer',W/2,H-16,'#fde047',15)});
+/* ---- zoom ---- */
+const lerp=(a,b,t)=>a+(b-a)*t;let zt=0;$('zPlay').onclick=()=>{zt=0};
+const ZM=[{n:'N',lbl:'amide (peptide) link',lg:'OH',sm:'H₂O',nh:true},{n:'N',lbl:'amide link',lg:'OH',sm:'H₂O',nh:true},{n:'O',lbl:'ester link',lg:'OH',sm:'H₂O',nh:false},{n:'N',lbl:'amide link',lg:'Cl',sm:'HCl',nh:true}];
+function eqUpdate(){const R='<span style="color:#ef4444;font-weight:700">',B='<span style="color:#3b82f6;font-weight:700">',E='</span>';let s='';
+ if(mode==0)s='n H₂N–CH(R)–CO'+R+'OH'+E+' → H–[NH–CH(R)–CO]<sub>n</sub>–'+R+'OH'+E+' + (n − 1) H₂O<br>Each link: the '+R+'–OH'+E+' of one acid group and an '+B+'H'+E+' from the next –NH₂ leave together as H₂O.';
+ if(mode==1)s='n H₂N–(CH₂)₆–NH₂ + n HOOC–(CH₂)₄–COOH → [–NH–(CH₂)₆–NH–CO–(CH₂)₄–CO–]<sub>n</sub> + (2n − 1) H₂O<br>Each link: –OH from a –COOH group and H from an –NH₂ group leave as H₂O (the chain ends keep one H and one OH).';
+ if(mode==2)s='n HO–(CH₂)₂–OH + n HOOC–C₆H₄–COOH → [–O–(CH₂)₂–O–CO–C₆H₄–CO–]<sub>n</sub> + (2n − 1) H₂O<br>Each link: –OH from a –COOH and H from an alcohol –OH leave as H₂O.';
+ if(mode==3)s='n H₂N–(CH₂)₆–NH₂ + n ClOC–(CH₂)₄–COCl → [–NH–(CH₂)₆–NH–CO–(CH₂)₄–CO–]<sub>n</sub> + (2n − 1) HCl<br>Each link: Cl from a –COCl and H from an –NH₂ leave as HCl (the same polymer, faster reaction).';
+ $('eq').innerHTML='<b>Equation:</b><br>'+s}
+const _sm=setMode;setMode=function(i){_sm(i);zt=0;eqUpdate()};eqUpdate();
+reg('zoom',(g,t,W,H)=>{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f172a');bg.addColorStop(1,'#1e293b');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ zt+=$('zSlow').checked?.4:1;if(zt>560)zt=0;const T=zt,Z=ZM[mode],y=140;
+ const hl=ease((T-70)/50),mv=ease((T-150)/110),bond=ease((T-230)/60);
+ const stage=T<70?'Step 1: the two reactive groups meet':T<150?'Step 2: the atoms that will leave are highlighted':T<260?'Step 3: they leave and join together':'Step 4: the link has formed';lab(g,stage,W/2,28,'#fde047',16);
+ const atom=(x,yy,l,c,r)=>{glow(g,x,yy,r*1.9,c,.4);g.fillStyle=c;g.beginPath();g.arc(x,yy,r,0,7);g.fill();lab(g,l,x,yy+5,'#fff',r>14?14:12)};
+ const bondL=(x1,y1,x2,y2,c,w)=>{g.strokeStyle=c||'#e2e8f0';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ const shift=bond*28;
+ // acid fragment (left)
+ const cx=200+shift,cy=y;bondL(cx-80,cy,cx,cy);lab(g,'R',cx-92,cy+5,'#e2e8f0',16);
+ bondL(cx-4,cy,cx-4,cy-60);bondL(cx+4,cy,cx+4,cy-60);atom(cx,cy-70,'O','#94a3b8',14);atom(cx,cy,'C','#64748b',17);
+ const leaveX=Z.lg=='Cl'?cx+80:cx+75;
+ // leaving group travel
+ const wx=420,wy=H-70;let lx=leaveX,ly=cy;
+ if(Z.lg=='OH'){lx=lerp(cx+75,wx,mv);ly=lerp(cy,wy,mv);if(bond<1)bondL(cx,cy,lx,ly,'#ef4444',4+hl*2);const ohx=lx+lerp(34,24,mv),ohy=ly+lerp(0,14,mv);bondL(lx,ly,ohx,ohy,'#fca5a5',3);atom(lx,ly,'O','#ef4444',15);atom(ohx,ohy,'H','#ef4444',9)}
+ else{lx=lerp(cx+75,wx,mv);ly=lerp(cy,wy,mv);if(bond<1)bondL(cx,cy,lx,ly,'#a855f7',4);atom(lx,ly,'Cl','#a855f7',16)}
+ // amine/alcohol fragment (right)
+ const nx=620-shift*0+0,ny=y;
+ bondL(nx,ny,nx+90,ny);lab(g,"R'",nx+110,ny+5,'#e2e8f0',16);
+ if(Z.nh)bondL(nx,ny,nx,ny+60);
+ const hx0=nx-70,hy0=ny,hx=lerp(hx0,wx+(Z.lg=='Cl'?-28:-24),mv),hy=lerp(hy0,wy+(Z.lg=='Cl'?0:14),mv);
+ if(bond<1)bondL(nx,ny,hx,hy,'#3b82f6',4+hl*2);atom(hx,hy,'H','#3b82f6',11);
+ atom(nx,ny,Z.n,Z.n=='N'?'#2563eb':'#f59e0b',17);if(Z.nh)atom(nx,ny+70,'H','#64748b',11);
+ // approach
+ const ax=lerp(nx,cx+60,bond);
+ // new bond
+ if(bond>0){bondL(cx,cy,nx-0,ny,'#22c55e',5);glow(g,(cx+nx)/2,cy,34,'#22c55e',.6*bond)}
+ // water / HCl
+ if(mv>.85){const q=ease((mv-.85)/.15);g.globalAlpha=q;rr(g,wx-60,wy+22,120,26,13);g.fillStyle='#38bdf8';g.fill();lab(g,Z.sm+' released',wx,wy+40,'#0f172a',13);g.globalAlpha=1}
+ // highlights
+ if(hl>0&&mv<.3){g.strokeStyle='#fde047';g.lineWidth=3;g.setLineDash([5,4]);g.globalAlpha=hl;g.beginPath();g.arc(lx,cy,28,0,7);g.stroke();g.beginPath();g.arc(hx0,hy0,22,0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1;lab(g,'leaves from the '+(mode==3?'acyl chloride':'acid group'),lx,cy-42,'#fde68a',12,hl);lab(g,'leaves from the '+(mode==2?'alcohol':'amine')+' group',hx0,cy-34,'#fde68a',12,hl)}
+ if(bond>.6){lab(g,Z.lbl,(cx+nx)/2,cy+70,'#4ade80',15,bond)}
+ lab(g,mode==2?"acid group + alcohol group":"acid"+(mode==3?' chloride':'')+' group + amine group',W/2,H-10,'#94a3b8',12)});
+/* ---- addition ---- */
+let ad={t:0,on:false};$('aPlay').onclick=()=>{ad={t:0,on:true}};$('aReset').onclick=()=>{ad={t:0,on:false}};
+reg('add',(g,t,W,H)=>{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f172a');bg.addColorStop(1,'#1e293b');g.fillStyle=bg;g.fillRect(0,0,W,H);if(ad.on)ad.t=Math.min(1,ad.t+.004);const o=ease((ad.t-.25)/.35),lk=ease((ad.t-.55)/.3);
+ const N=4,sp=200,x0=110,y=130;
+ for(let i=0;i<N;i++){const cx=x0+i*sp,L=[cx,y],R=[cx+70,y];g.strokeStyle='#e2e8f0';g.lineWidth=3;g.beginPath();g.moveTo(...L);g.lineTo(...R);g.stroke();
+  g.strokeStyle='#fde047';g.globalAlpha=1-o;g.beginPath();g.moveTo(L[0]+4,y-9);g.lineTo(R[0]-4,y-9);g.stroke();g.globalAlpha=1;
+  g.strokeStyle='#e2e8f0';g.beginPath();g.moveTo(R[0],y);g.lineTo(R[0],y-50);g.stroke();lab(g,'CH₃',R[0],y-58,'#cbd5e1',12);
+  [[L,'CH₂'],[R,'CH']].forEach(([p,l])=>{g.fillStyle='#38bdf8';g.beginPath();g.arc(p[0],p[1],17,0,7);g.fill();lab(g,'C',p[0],p[1]+5,'#0f172a',13);lab(g,l,p[0],p[1]+38,'#94a3b8',11)});
+  if(i<N-1){g.strokeStyle='#22c55e';g.lineWidth=4;g.globalAlpha=lk;g.beginPath();g.moveTo(R[0]+17,y);g.lineTo(x0+(i+1)*sp-17,y);g.stroke();g.globalAlpha=1;if(lk>.5)lab(g,'new σ bond',(R[0]+x0+(i+1)*sp)/2,y-14,'#4ade80',11,lk)}
+  if(ad.t<.25&&i<N-1){lab(g,'+',R[0]+(sp-70)/2,y+5,'#e2e8f0',22)}}
+ lab(g,ad.t<.25?'propene monomers: each has a C=C':ad.t<.55?'the π bond of each C=C opens…':lk<1?'…and the carbons join to their neighbours':'poly(propene): repeat unit –CH₂–CH(CH₃)–',W/2,H-30,'#fde047',15);
+ $('ainfo').innerHTML=ad.t<.55?'n CH₂=CH–CH₃ → [–CH₂–CH(CH₃)–]<sub>n</sub> · every atom in the monomer ends up in the polymer.':'<b>Addition polymerisation:</b> no atoms are lost, so there is <b>no small molecule</b>. Repeat unit: <b>–CH₂–CH(CH₃)–</b>.'});
+/* ---- sort ---- */
+const SO=[['Ethene','CH₂=CH₂','a','Contains a C=C bond and has no second functional group, so it forms an <b>addition</b> polymer (poly(ethene)).'],
+['6-aminohexanoic acid','H₂N(CH₂)₅COOH','c','Has two <b>different</b> groups (–NH₂ and –COOH) on one molecule, so it forms a <b>condensation</b> polymer (nylon-6) and loses H₂O.'],
+['Chloroethene','CH₂=CHCl','a','The C=C bond opens, so it is an <b>addition</b> monomer (poly(chloroethene), PVC).'],
+['Hydroxyethanoic acid','HOCH₂COOH','c','Has –OH and –COOH on the same molecule, so it forms a <b>polyester</b> by condensation, losing H₂O.'],
+['Propenenitrile','CH₂=CHCN','a','Has a C=C bond, so it is an <b>addition</b> monomer.'],
+['Hexane-1,6-diamine','H₂N(CH₂)₆NH₂','c','Two –NH₂ groups: it needs a partner with two –COOH (or –COCl) groups, so it is a <b>condensation</b> monomer.']];
+let ss=0,sa=0;SO.forEach((s,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b> &nbsp; <span style="font-family:Georgia,serif;font-size:1.1em">'+s[1]+'</span><br><button class="alt" data-v="a">Addition</button><button class="alt" data-v="c">Condensation</button><div class="r"></div>';
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;const ok=b.dataset.v==s[2];b.classList.add(ok?'good':'bad');if(!ok)d.querySelector('[data-v="'+s[2]+'"]').classList.add('good');sa++;if(ok)ss++;d.querySelector('.r').innerHTML='<div class="res" style="background:'+(ok?'#dcfce7':'#fee2e2')+'">'+(ok?'✅ ':'❌ ')+s[3]+'</div>';$('sscore').textContent='Score: '+ss+' / '+sa+' (of '+SO.length+')';$('sbar').style.width=(100*ss/SO.length)+'%';if(sa==SO.length&&ss==SO.length)confetti()});$('sort').append(d)});
+/* ---- questions ---- */
+[['State two differences between addition polymerisation and condensation polymerisation. [2]',['Addition: monomers have a <b>C=C</b>; condensation: monomers have <b>two functional groups</b> that react.','Addition: <b>no small molecule</b> is lost; condensation releases a small molecule such as <b>H₂O or HCl</b>.']],
+['A polypeptide chain is made from 40 amino acid molecules. State how many water molecules are released. [1]',['<b>39</b> (n monomers form n − 1 peptide links).']],
+['Nylon-6,6 is made from hexane-1,6-diamine and hexanedioic acid. Name the type of link formed and the small molecule lost. [2]',['<b>Amide (peptide) link</b>, –CO–NH–.','<b>Water</b> (H₂O) is lost each time.']],
+['Explain why ethene can form an addition polymer but 6-aminohexanoic acid forms a condensation polymer. [3]',['Ethene has a <b>C=C double bond</b> that opens so molecules join.','6-aminohexanoic acid has <b>–NH₂ and –COOH</b> that react together.','The condensation reaction loses <b>H₂O</b>; the addition reaction loses nothing.']],
+['A polyester is made from ethane-1,2-diol and benzene-1,4-dicarboxylic acid. Name the link, and say why two different monomers are needed. [3]',['<b>Ester</b> link, –CO–O–.','The diol has two –OH groups, the acid has two –COOH groups.','The groups on one monomer type react only with the <b>other</b> type, so the monomers alternate.']],
+['Write the repeat unit of poly(propene). [1]',['<b>–CH₂–CH(CH₃)–</b> (the chain bonds are shown at both ends).']]].forEach((q,i)=>qcard($('qs'),'Q'+(i+1)+'. '+q[0],q[1]));
+[['Monomer','A small molecule that can join with others to form a polymer.'],['Repeat unit','The part of the polymer chain that repeats along its length.'],['Condensation polymerisation','Monomers join through reacting functional groups, releasing a small molecule such as H₂O or HCl.'],['Peptide (amide) link','–CO–NH– link formed between amino acids, or between a diamine and a diacid.'],['Addition polymerisation','Alkene monomers join by opening C=C bonds. No atoms are lost.'],['Polyester','A condensation polymer with ester links, –CO–O–.']].forEach(c=>{const d=document.createElement('div');d.className='flip';d.innerHTML='<div class="fi"><div class="fa">'+c[0]+'</div><div class="fb">'+c[1]+'</div></div>';d.onclick=()=>d.classList.toggle('f');$('cards').append(d)});
+
+/* ---- new modes ---- */
+MODES.push({name:'Kevlar®',small:'H₂O',link:'amide link  –CO–NH–',seq:i=>i%2,mon:[{l:'H₂N',m:'C₆H₄',r:'NH₂',lc:'#3b82f6',rc:'#3b82f6',nm:'benzene-1,4-diamine'},{l:'HOOC',m:'C₆H₄',r:'COOH',lc:'#ef4444',rc:'#ef4444',nm:'benzene-1,4-dicarboxylic acid'}],ru:'–NH–C₆H₄–NH–CO–C₆H₄–CO–',note:'Both monomers contain a benzene ring joined at the 1,4 positions, so the chain is rigid and straight.'});
+MODES.push({name:'Nylon-6',small:'H₂O',link:'amide link  –CO–NH–',seq:i=>0,mon:[{l:'H₂N',m:'(CH₂)₅',r:'COOH',lc:'#3b82f6',rc:'#ef4444',nm:'6-aminohexanoic acid'}],ru:'–NH(CH₂)₅CO–',note:'One monomer with an –NH₂ at one end and a –COOH at the other. In industry nylon-6 is made from caprolactam instead (see B).'});
+ZM.push({n:'N',lbl:'amide link',lg:'OH',sm:'H₂O',nh:true},{n:'N',lbl:'amide link',lg:'OH',sm:'H₂O',nh:true});
+(function(){const f=eqUpdate;eqUpdate=function(){f();if(mode>=4){const R='<span style="color:#ef4444;font-weight:700">',B='<span style="color:#3b82f6;font-weight:700">',E='</span>';const s=mode==4?'n H₂N–C₆H₄–NH₂ + n HOOC–C₆H₄–COOH → [–NH–C₆H₄–NH–CO–C₆H₄–CO–]<sub>n</sub> + (2n − 1) H₂O<br>Each link: '+R+'–OH'+E+' from a –COOH and '+B+'H'+E+' from an –NH₂ leave as H₂O. The rings keep the chain rigid and straight.':'n H₂N–(CH₂)₅–COOH → H–[NH–(CH₂)₅–CO]<sub>n</sub>–OH + (n − 1) H₂O<br>Each link: '+R+'–OH'+E+' from the acid end and '+B+'H'+E+' from the amine end leave as H₂O.';$('eq').innerHTML='<b>Equation:</b><br>'+s}}})();
+setMode(mode);
+/* ---- nylon names ---- */
+function nn(){const a=+$('nA').value,b=+$('nB').value;$('nAv').textContent=a;$('nBv').textContent=b;$('nname').innerHTML='<b>nylon-'+a+','+b+'</b> is made from <b>H₂N–(CH₂)<sub>'+a+'</sub>–NH₂</b> ('+a+' carbons) and <b>HOOC'+(b>2?'–(CH₂)<sub>'+(b-2)+'</sub>':'')+'–COOH</b> ('+b+' carbons, counting both –COOH carbons).<br>'+(a==6&&b==6?'✅ This is the familiar <b>nylon-6,6</b>: 1,6-diaminohexane + hexanedioic acid.':'The first number is the diamine carbons; the second is the diacid carbons.')}
+$('nA').oninput=$('nB').oninput=nn;nn();
+/* ---- ring opening ---- */
+let rg={t:0,on:false};$('rPlay').onclick=()=>{rg={t:0,on:true}};$('rReset').onclick=()=>{rg={t:0,on:false}};
+reg('ring',(g,t,W,H)=>{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f172a');bg.addColorStop(1,'#1e293b');g.fillStyle=bg;g.fillRect(0,0,W,H);if(rg.on)rg.t=Math.min(1,rg.t+.003);const T=rg.t,brk=ease((T-.2)/.15),mor=ease((T-.4)/.3),join=ease((T-.75)/.2);
+ const U=3,step=34,seq=[1,2,3,4,5,6,0],cy=150,labelsX=[['C','#ef4444'],['CH₂','#64748b'],['CH₂','#64748b'],['CH₂','#64748b'],['CH₂','#64748b'],['CH₂','#64748b'],['NH','#2563eb']];
+ for(let u=0;u<U;u++){const rcx=150+u*300,rpos=i=>{const a=-Math.PI/2+i*2*Math.PI/7;return[rcx+Math.cos(a)*52,cy+Math.sin(a)*52]};
+  const cpos=i=>{const j=seq.indexOf(i);return[40+u*290+j*step,cy]};const P=[];for(let i=0;i<7;i++){const a=rpos(i),b=cpos(i);P.push([lerp(a[0],b[0],mor),lerp(a[1],b[1],mor)])}
+  for(let i=0;i<7;i++){const j=(i+1)%7;if(i==0&&j==1&&brk>0){if(mor<1){g.strokeStyle='#ef4444';g.setLineDash([4,4]);g.globalAlpha=1-mor;g.lineWidth=3;g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[j]);g.stroke();g.setLineDash([]);g.globalAlpha=1}continue}g.strokeStyle='#e2e8f0';g.lineWidth=4;g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[j]);g.stroke()}
+  if(brk>0&&brk<1){const m=[(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2];glow(g,m[0],m[1],36,'#ef4444',.8)}
+  P.forEach((q,i)=>{const[l,c]=i==1?labelsX[0]:i==0?labelsX[6]:labelsX[1];glow(g,q[0],q[1],20,c,.3);g.fillStyle=c;g.beginPath();g.arc(q[0],q[1],i<2?14:12,0,7);g.fill();lab(g,i==0?'N':l=='NH'?'N':l=='CH₂'?'':'C',q[0],q[1]+5,'#fff',12);if(i==0)lab(g,'H',q[0]+(mor<1?-18:-4),q[1]+(mor<1?-16:26),'#93c5fd',11);if(i==1){g.strokeStyle='#e2e8f0';g.lineWidth=3;g.beginPath();g.moveTo(q[0],q[1]-14);g.lineTo(q[0],q[1]-30);g.stroke();lab(g,'O',q[0],q[1]-34,'#fca5a5',12)}});
+  if(u<U-1&&join>0){const a=P[0],bq=[40+(u+1)*290+0*step,cy];g.strokeStyle='#22c55e';g.lineWidth=5;g.globalAlpha=join;g.beginPath();g.moveTo(a[0]+12,a[1]);g.lineTo(bq[0]-14,bq[1]);g.stroke();g.globalAlpha=1;lab(g,'amide link',(a[0]+bq[0])/2,cy-26,'#4ade80',11,join)}}
+ lab(g,T<.2?'caprolactam: a ring containing an amide group':T<.4?'the ring breaks open at the amide C–N bond':T<.75?'the ring straightens into a chain unit':'chain units join end to end: no small molecule lost',W/2,26,'#fde047',15);
+ lab(g,'n caprolactam → [–NH(CH₂)₅CO–]ₙ',W/2,H-14,'#e2e8f0',14);
+ $('rinfo').innerHTML=T<.2?'<b>Caprolactam</b> is a cyclic amide made from 6-aminohexanoic acid.':'<b>Nylon-6 is made without losing any molecule</b>, so this is <b>ring-opening polymerisation</b>, not condensation. It is still easier to picture as condensation of 6-aminohexanoic acid, which gives the same repeat unit.'});
+/* ---- cold drawing ---- */
+const HB=[];for(let r=0;r<5;r++){const row=[];for(let i=0;i<14;i++)row.push([((r*37+i*53)%97)/97-.5,((r*71+i*29)%89)/89-.5]);HB.push(row)}
+$('hbS').oninput=()=>{$('hbV').textContent=$('hbS').value+'%'};
+reg('hb',(g,t,W,H)=>{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f172a');bg.addColorStop(1,'#1e293b');g.fillStyle=bg;g.fillRect(0,0,W,H);const a=+$('hbS').value/100,A=ease(a),x0=70,x1=830,rows=5,gapY=48,y0=70;
+ HB.forEach((row,r)=>{const pts=row.map((q,i)=>{const bx=x0+i*(x1-x0)/13,by=y0+r*gapY;const rx=bx+(q[0]*40)*(1-A),ry=by+(q[1]*90)*(1-A)+Math.sin(t/25+i+r)*3*(1-A);return[rx,ry+(r-2)*(1-A)*10]});
+  g.strokeStyle=['#38bdf8','#60a5fa','#818cf8','#a78bfa','#22d3ee'][r];g.lineWidth=4;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke();
+  if(r<rows-1&&A>.55){const nb=HB[r+1],h=(A-.55)/.45;for(let i=1;i<13;i+=2){const bx=x0+i*(x1-x0)/13,y=y0+r*gapY;g.strokeStyle='#fde047';g.globalAlpha=h*(.6+.4*Math.sin(t/8+i));g.setLineDash([3,3]);g.lineWidth=2;g.beginPath();g.moveTo(bx,y+3);g.lineTo(bx,y+gapY-3);g.stroke();g.setLineDash([]);g.globalAlpha=1}}});
+ const hbn=Math.round(A*A*A*28);const sx=70,sy=H-48;g.fillStyle='#334155';rr(g,sx,sy,300,18,9);g.fill();g.fillStyle=A>.7?'#22c55e':'#f59e0b';rr(g,sx,sy,Math.max(10,300*A),18,9);g.fill();lab(g,'tensile strength',sx+150,sy+36,'#cbd5e1',12);
+ lab(g,'chains: '+(A<.3?'tangled':A<.8?'lining up':'aligned in parallel'),W/2+150,sy+14,'#e2e8f0',14);lab(g,'hydrogen bonds between chains ≈ '+hbn,W/2+150,sy+36,'#fde047',13);
+ $('hbt').innerHTML=A<.3?'<b>Before drawing:</b> the chains are tangled, so few hydrogen bonds can form between them.':'<b>Cold drawing</b> pulls the chains into line along the fibre. Neighbouring chains then form many <b>hydrogen bonds</b> (N–H···O=C) between them, giving nylon its high <b>tensile strength</b> and elasticity.'});
+/* ---- extra questions and cards ---- */
+[['Explain why a protein and nylon-6,6 are both called polyamides. [2]',['Both contain the <b>amide link</b>, –CO–NH–.','Both are made by condensation, joining –NH₂ and –COOH (or –COCl) groups.']],
+['State what the two numbers in nylon-6,6 refer to. [1]',['The <b>number of carbon atoms</b> in each monomer: 6 in the diamine and 6 in the diacid.']],
+['Nylon-6 is made from caprolactam. Explain why this is not condensation polymerisation. [2]',['The ring <b>opens</b> and the units join, so <b>no small molecule is released</b>.','Condensation polymerisation always loses a small molecule such as H₂O or HCl.']],
+['Explain why cold drawing makes nylon fibres stronger. [3]',['The chains are pulled into <b>line</b> along the fibre.','Neighbouring chains can then form many <b>hydrogen bonds</b> (N–H···O=C).','The many hydrogen bonds give high <b>tensile strength</b> and elasticity.']],
+['Describe two features of the structure of Kevlar® that give it great strength. [2]',['Long, <b>linear (straight) chains</b> with benzene rings that line up regularly.','<b>Extensive hydrogen bonding</b> between the chains.']]].forEach((q,i)=>qcard($('qs'),'Q'+(7+i)+'. '+q[0],q[1]));
+[['Polyamide','A polymer joined by amide links. Proteins are natural polyamides; nylon and Kevlar are synthetic ones.'],['Ring-opening polymerisation','A ring molecule opens and joins to others. No small molecule is lost, e.g. nylon-6 from caprolactam.'],['Cold drawing','Pulling nylon into fibres so that chains line up along the fibre.'],['Hydrogen bond (in nylon)','Attraction between N–H of one chain and O=C of a neighbouring chain.'],['Kevlar®','A polyamide with benzene rings: stiff, straight chains with extensive hydrogen bonding.']].forEach(c=>{const d=document.createElement('div');d.className='flip';d.innerHTML='<div class="fi"><div class="fa">'+c[0]+'</div><div class="fb">'+c[1]+'</div></div>';d.onclick=()=>d.classList.toggle('f');$('cards').append(d)});
+
+/* ---- displayed formulas ---- */
+const CH2=()=>({s:'C',sub:[['H','u'],['H','d']]}),NH=()=>({s:'N',sub:[['H','d']]}),CO=()=>({s:'C',sub:[['O','u','=']]});
+const GLY=()=>[{s:'H'},NH(),CH2(),CO(),{s:'O'},{s:'H'}];
+const DIAM=()=>[{s:'H'},NH(),CH2(),CH2(),CH2(),CH2(),CH2(),CH2(),NH(),{s:'H'}];
+const DIAC=()=>[{s:'H'},{s:'O'},CO(),CH2(),CH2(),CH2(),CH2(),CO(),{s:'O'},{s:'H'}];
+const DIOL=()=>[{s:'H'},{s:'O'},CH2(),CH2(),{s:'O'},{s:'H'}];
+const DM=[
+ {name:'tripeptide',units:[GLY(),GLY(),GLY()],names:['glycine','glycine','glycine'],step:40,lefts:[2],rights:[1],link:'amide (peptide) link',br:null,info:'Three glycine molecules (H₂N–CH₂–COOH) join. At each junction the <b>–OH</b> of one acid group and an <b>H</b> from the next –NH₂ leave as H₂O. <b>3 monomers → 2 links → 2 H₂O.</b>'},
+ {name:'nylon-6,6',units:[DIAM(),DIAC()],names:['hexane-1,6-diamine','hexanedioic acid'],step:34,lefts:[1],rights:[2],link:'amide link',br:[1,'C'],info:'The diamine and the diacid join. An <b>H</b> from the –NH₂ and the <b>–OH</b> from the –COOH leave as H₂O, leaving an <b>amide link</b>. Both ends still have a reactive group, so the chain keeps growing: the repeat unit is shown in brackets.'},
+ {name:'polyester',units:[DIOL(),DIAC()],names:['ethane-1,2-diol','hexanedioic acid'],step:36,lefts:[1],rights:[2],link:'ester link',br:[1,'C'],info:'The diol and the diacid join. An <b>H</b> from the –OH of the alcohol and the <b>–OH</b> from the –COOH leave as H₂O, leaving an <b>ester link</b>. Again both ends can react further, so a long polyester chain forms.'}];
+let dm=0,dt=0;
+function dMode(i){dm=i;dt=0;[0,1,2].forEach(k=>$('d'+k).classList.toggle('on',k==i));$('dinfo').innerHTML='<b>'+DM[i].name+':</b> '+DM[i].info}
+$('dPlay').onclick=()=>{dt=0};dMode(0);
+reg('disp',(g,t,W,H)=>{const bgd=g.createLinearGradient(0,0,0,H);bgd.addColorStop(0,'#0f172a');bgd.addColorStop(1,'#1e293b');g.fillStyle=bgd;g.fillRect(0,0,W,H);
+ dt+=$('dSlow').checked?.4:1;if(dt>760)dt=0;const T=dt,D=DM[dm],U=D.units.length,st=D.step,base=165,gap=46;
+ const hl=ease((T-90)/50),mv=ease((T-190)/90),sl=ease((T-210)/100),bd=ease((T-310)/40),fin=ease((T-380)/50);
+ // flat node list
+ const F=[];D.units.forEach((u,ui)=>u.forEach((n,k)=>F.push({u:ui,k,n,leave:false,jn:-1})));
+ for(let j=0;j<U-1;j++){const L=D.units[j],R=D.units[j+1];F.forEach(f=>{if(f.u==j&&f.k>=L.length-D.lefts[0]){f.leave=true;f.jn=j}if(f.u==j+1&&f.k<D.rights[0]){f.leave=true;f.jn=j}})}
+ // first unit has no right-end leave when single junction etc: handled by junction rule only
+ // initial x
+ const totalI=F.length*st+gap*(U-1);let x=(W-totalI)/2;const ox=[];D.units.forEach(u=>{ox.push(x);x+=u.length*st+gap});
+ F.forEach(f=>f.xi=ox[f.u]+f.k*st);
+ const kept=F.filter(f=>!f.leave);const totalF=kept.length*st,x0f=(W-totalF)/2;kept.forEach((f,m)=>f.xf=x0f+m*st);
+ // water targets
+ const wy=H-70;const jx=[];for(let j=0;j<U-1;j++){const a=kept.filter(f=>f.u==j).pop(),b=kept.find(f=>f.u==j+1);jx.push((a.xf+b.xf)/2)}
+ F.forEach(f=>{if(!f.leave){f.x=lerp(f.xi,f.xf,sl);f.y=base}else{const wx=jx[f.jn],isO=f.n.s=='O',hs=F.filter(q=>q.leave&&q.jn==f.jn&&q.n.s=='H');const idx=hs.indexOf(f);const tx=isO?wx:wx+(idx==0?-26:26),ty=isO?wy:wy+16;f.x=lerp(f.xi,tx,mv);f.y=lerp(base,ty,mv)}});
+ const col={H:'#f1f5f9',C:'#64748b',N:'#2563eb',O:'#ef4444'},rad={H:9,C:13,N:14,O:14};
+ const atom=(s,xx,yy,ghost)=>{g.globalAlpha=ghost==null?1:ghost;glow(g,xx,yy,rad[s]*1.8,col[s],.25);g.fillStyle=col[s];g.beginPath();g.arc(xx,yy,rad[s],0,7);g.fill();lab(g,s,xx,yy+4,s=='H'?'#0f172a':'#fff',s=='H'?11:13);g.globalAlpha=1};
+ const bondL=(a,b,c,w,al)=>{g.globalAlpha=al==null?1:al;g.strokeStyle=c||'#e2e8f0';g.lineWidth=w||3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.globalAlpha=1};
+ // chain bonds
+ for(let i=0;i<F.length-1;i++){const a=F[i],b=F[i+1];if(a.u!=b.u)continue;const bothKept=!a.leave&&!b.leave;const al=bothKept?1:Math.max(0,1-mv*1.6);if(al>0)bondL([a.x,a.y],[b.x,b.y],'#e2e8f0',3,al)}
+ // junction bond
+ for(let j=0;j<U-1;j++){const a=kept.filter(f=>f.u==j).pop(),b=kept.find(f=>f.u==j+1);if(bd>0){bondL([a.x,a.y],[b.x,b.y],'#22c55e',6,bd);glow(g,(a.x+b.x)/2,base,40,'#22c55e',.6*bd*(1-fin*.4))}}
+ // substituents and atoms
+ F.forEach(f=>{const al=f.leave?1:1;(f.n.sub||[]).forEach(sb=>{const dy=sb[1]=='u'?-46:46,sx=f.x,sy=f.y+dy;if(sb[2]=='='){[-4,4].forEach(o=>bondL([f.x+o,f.y],[sx+o,sy+(sb[1]=='u'?10:-10)],'#e2e8f0',3))}else bondL([f.x,f.y],[sx,sy],'#e2e8f0',3);atom(sb[0],sx,sy)})});
+ F.forEach(f=>atom(f.n.s,f.x,f.y));
+ // halos on leaving atoms
+ if(hl>0&&mv<.3){F.filter(f=>f.leave).forEach(f=>{g.strokeStyle='#fde047';g.lineWidth=3;g.setLineDash([5,4]);g.globalAlpha=hl*(1-mv*3);g.beginPath();g.arc(f.x,f.y,24,0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1})}
+ // unit labels
+ if(T<200)D.units.forEach((u,ui)=>lab(g,D.names[ui],ox[ui]+u.length*st/2-st/2,base-92,'#fde047',13,1-sl));
+ // water bubbles
+ for(let j=0;j<U-1;j++){if(mv>.9){const q=ease((mv-.9)/.1);g.globalAlpha=q;g.strokeStyle='#38bdf8';g.lineWidth=2;g.beginPath();g.ellipse(jx[j],wy+8,52,34,0,0,7);g.stroke();lab(g,'H₂O released',jx[j],wy+60,'#7dd3fc',13);g.globalAlpha=1}}
+ // link labels
+ if(bd>.5)for(let j=0;j<U-1;j++){const a=kept.filter(f=>f.u==j).pop(),b=kept.find(f=>f.u==j+1);lab(g,D.link,(a.x+b.x)/2,base-98,'#4ade80',13,bd);g.strokeStyle='#4ade80';g.lineWidth=2;g.globalAlpha=bd;g.beginPath();g.ellipse((a.x+b.x)/2,base,40,62,0,0,7);g.stroke();g.globalAlpha=1}
+ // repeat-unit brackets
+ if(D.br&&fin>0){const first=kept.find(f=>f.n.s=='N'||f.n.s=='O'&&f.k>0&&f.u==0&&f.k==1);const lastC=kept.filter(f=>f.n.s=='C'&&f.u==U-1&&f.n.sub&&f.n.sub[0][0]=='O').pop();const a=kept.find(f=>f.u==0&&f.k==1),b=lastC;g.strokeStyle='#fde047';g.lineWidth=3;g.globalAlpha=fin;g.beginPath();g.moveTo(a.x-20,base-80);g.lineTo(a.x-30,base-80);g.lineTo(a.x-30,base+80);g.lineTo(a.x-20,base+80);g.moveTo(b.x+20,base-80);g.lineTo(b.x+30,base-80);g.lineTo(b.x+30,base+80);g.lineTo(b.x+20,base+80);g.stroke();lab(g,'n',b.x+42,base+96,'#fde047',16,fin);lab(g,'repeat unit',(a.x+b.x)/2,base+112,'#fde047',13,fin);g.globalAlpha=1}
+ if(dm==0&&fin>0)lab(g,'tripeptide + 2 H₂O',W/2,H-12,'#e2e8f0',14,fin);
+ const stage=T<90?'Step 1: the monomers as displayed formulas':T<190?'Step 2: the atoms that will leave are circled':T<310?'Step 3: they leave as water and the monomers move together':T<380?'Step 4: the new bond forms':'Step 5: a longer chain has formed – it can keep growing';lab(g,stage,W/2,28,'#fde047',15)});
+
+</script></body></html>
